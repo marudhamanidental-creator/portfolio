@@ -8,6 +8,7 @@ export default defineConfig({
   build: {
     target: "es2022",
     sourcemap: false,
-    chunkSizeWarningLimit: 900,
+    // The 3D tooth chunk (three.js, ~1 MB) is lazy-loaded only on capable devices after first paint.
+    chunkSizeWarningLimit: 1100,
   },
 });

@@ -8,7 +8,7 @@ It is a **fully static site**: no admin panel, no database, no backend and no fo
 
 ## Stack
 
-React 19 · TypeScript · Vite 8 · Tailwind CSS 4 · React Router 7 · Framer Motion · GSAP + Lenis (lazy-loaded) · Three.js / React Three Fiber · Vitest · Playwright · Cloudflare Pages (or any static host).
+React 19 · TypeScript · Vite 8 · Tailwind CSS 4 · React Router 7 · Framer Motion · GSAP + Lenis (lazy-loaded) · Three.js / React Three Fiber · Vitest · Playwright · Cloudflare Workers static assets (or any static host).
 
 ## Quick start
 
@@ -54,7 +54,7 @@ After editing, run `npm test` (which checks content for missing fields and unsaf
 | `npm run typecheck` | TypeScript check |
 | `npm test` / `npm run test:e2e` | Unit tests / Playwright end-to-end tests (against the production build) |
 | `npm run og:images` | Regenerate the Open Graph share images in `public/` |
-| `npm run deploy` | Build and deploy to Cloudflare Pages |
+| `npm run deploy` | Build and deploy to Cloudflare (static assets, see `wrangler.jsonc`) |
 
 ## Design
 

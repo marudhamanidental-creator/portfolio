@@ -64,10 +64,10 @@
   --section-y: clamp(3.25rem, 8.5vw, 7.5rem);
   --section-y-sm: clamp(2rem, 6vw, 5.5rem);
   --nav-h: 4.75rem;
+  color-scheme: light;
 }
 @media (max-width: 47.99rem) {
   :root { --nav-h: 4rem; }
-  color-scheme: light;
 }
 
 @layer base {

@@ -14,27 +14,37 @@ echo "VITE_SITE_URL=https://www.your-domain.com" > .env.local
 
 This domain is used for canonical URLs, the sitemap, Open Graph tags, `robots.txt` and the PDF.
 
-## Cloudflare Pages
+## Cloudflare (Workers static assets) — current setup
 
-**Option A: connect the Git repository**
+`wrangler.jsonc` in the project root tells Wrangler to upload the prerendered `dist/` folder as static assets. There is no Worker script.
+
+**Keep this file committed.** Without it, `wrangler deploy` runs its automatic setup. That setup adds `@cloudflare/vite-plugin` and rebuilds the project, which breaks the server-side prerender build. You'll see `Cannot find module …/dist-ssr/entry-server.js`.
+
+**Connected Git repository (Workers Builds):**
 
 | Setting | Value |
 | --- | --- |
 | Build command | `npm run build` |
-| Output directory | `dist` |
-| Node version | 22 |
-| Environment variable | `VITE_SITE_URL=https://www.your-domain.com` |
+| Deploy command | `npx wrangler deploy` |
+| Root directory | the folder containing `package.json` and `wrangler.jsonc` |
+| Environment variable (build) | `VITE_SITE_URL=https://www.your-domain.com` |
 
-**Option B: deploy from your machine**
+**From your machine:**
 
 ```bash
 npx wrangler login
 npm run deploy
 ```
 
-Then add the custom domain in the Pages project settings.
+Then add the custom domain under the Worker's *Settings → Domains & Routes*.
 
-Pages serves `about.html` at `/about` with no trailing-slash redirect, and serves `404.html` with a real 404 status for unknown URLs.
+What `wrangler.jsonc` configures:
+
+- `html_handling: auto-trailing-slash` serves `/about` from `about.html`, and redirects `/about/` to `/about`.
+- `not_found_handling: 404-page` serves `404.html` with a real 404 status for unknown URLs.
+- `dist/_headers` (security headers, caching) and `dist/_redirects` are applied automatically.
+
+To check the deploy locally: run `npm run build`, then `npx wrangler dev`, then open http://localhost:8787.
 
 ## Other hosts (Netlify, Vercel, Nginx …)
 
