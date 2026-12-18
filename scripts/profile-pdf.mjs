@@ -3,6 +3,8 @@
  * so the download can never drift from the published profile.
  */
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 
 const NAVY = rgb(23 / 255, 59 / 255, 58 / 255);
 const NAVY_DEEP = rgb(17 / 255, 46 / 255, 45 / 255);
@@ -96,12 +98,19 @@ export async function generateProfilePdf(content, siteUrl) {
   text(p.designation, M + 8, H - 134, 10.5, F.sans, IVORY);
   text(`${p.contact.city}, ${p.contact.state}, ${p.contact.country}`, M + 8, H - 148, 9, F.sans, rgb(0.75, 0.78, 0.8));
 
-  // Monogram plate (portrait placeholder until an authorised photograph is supplied)
+  // Portrait: the .jpg twin of profile.portrait (4:5), else a monogram plate.
   const PW = 96, PH = 120, PX = W - M - PW - 8, PY = H - HB + 28;
-  page.drawRectangle({ x: PX, y: PY, width: PW, height: PH, color: NAVY });
-  page.drawRectangle({ x: PX + 6, y: PY + 6, width: PW - 12, height: PH - 12, borderColor: GOLD, borderWidth: 0.6, borderOpacity: 0.6, opacity: 0 });
-  const mono = "CM";
-  text(mono, PX + PW / 2 - F.serifItalic.widthOfTextAtSize(mono, 40) / 2, PY + PH / 2 - 12, 40, F.serifItalic, GOLD);
+  const jpg = p.portrait && resolve(import.meta.dirname, "../public", "." + p.portrait.src.replace(/\.\w+$/, ".jpg"));
+  if (jpg && existsSync(jpg)) {
+    const img = await doc.embedJpg(readFileSync(jpg));
+    page.drawImage(img, { x: PX, y: PY, width: PW, height: PH });
+    page.drawRectangle({ x: PX - 4, y: PY - 4, width: PW + 8, height: PH + 8, borderColor: GOLD, borderWidth: 0.6, borderOpacity: 0.7, opacity: 0 });
+  } else {
+    page.drawRectangle({ x: PX, y: PY, width: PW, height: PH, color: NAVY });
+    page.drawRectangle({ x: PX + 6, y: PY + 6, width: PW - 12, height: PH - 12, borderColor: GOLD, borderWidth: 0.6, borderOpacity: 0.6, opacity: 0 });
+    const mono = "CM";
+    text(mono, PX + PW / 2 - F.serifItalic.widthOfTextAtSize(mono, 40) / 2, PY + PH / 2 - 12, 40, F.serifItalic, GOLD);
+  }
 
   // ── Columns ──────────────────────────────────────────────────
   const LX = M, LW = 160, RX = M + LW + 30, RW = W - RX - M;

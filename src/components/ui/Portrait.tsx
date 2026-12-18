@@ -1,8 +1,8 @@
 import { content } from "../../data";
 
 /**
- * Doctor portrait. Shows the authentic photograph once uploaded in the CMS;
- * until then a monogram plate — never a stock photo of someone else.
+ * Doctor portrait. Shows the authentic photograph set in src/data/profile.ts;
+ * without one, a monogram plate — never a stock photo of someone else.
  */
 export function Portrait({ variant = "portrait", className = "", sizes = "(min-width: 1024px) 40vw, 90vw", priority = false }: { variant?: "portrait" | "editorial"; className?: string; sizes?: string; priority?: boolean }) {
   const p = content.profile;
@@ -16,7 +16,7 @@ export function Portrait({ variant = "portrait", className = "", sizes = "(min-w
         loading={priority ? "eager" : "lazy"}
         decoding="async"
         fetchPriority={priority ? "high" : "auto"}
-        className={`h-full w-full object-cover ${className}`}
+        className={`h-full w-full object-cover object-[50%_6%] ${className}`}
       />
     );
   }

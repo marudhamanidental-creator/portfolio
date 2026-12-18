@@ -3,6 +3,7 @@ import { Download, ArrowRight } from "lucide-react";
 import { content } from "../../data";
 import { PROFILE_PDF } from "../../utils/site";
 import { Reveal } from "../animations/Reveal";
+import { Portrait } from "../ui/Portrait";
 import { TextReveal } from "../animations/TextReveal";
 
 /** A miniature of the A4 profile, so the download feels tangible. */
@@ -10,7 +11,7 @@ function PdfMiniature() {
   const { profile, qualifications } = content;
   return (
     <div aria-hidden className="relative mx-auto aspect-[1/1.414] w-full max-w-[22rem] bg-white p-[7%] shadow-[0_40px_80px_-30px_rgba(15,36,51,0.45)]">
-      <div className="h-[14%] w-[22%] bg-navy" />
+      <div className="h-[14%] w-[22%] overflow-hidden bg-navy"><Portrait sizes="80px" /></div>
       <p className="mt-[8%] font-[family-name:var(--font-label)] text-[0.5rem] uppercase tracking-[0.24em] text-teal-deep">Professional Profile</p>
       <p className="mt-2 font-[family-name:var(--font-display)] text-[1.6rem] leading-none text-navy">{profile.name}</p>
       <p className="mt-1 font-[family-name:var(--font-label)] text-[0.55rem] tracking-[0.1em] text-gold-deep">{profile.qualifications} · {profile.designation}</p>

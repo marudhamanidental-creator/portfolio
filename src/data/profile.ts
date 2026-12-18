@@ -38,7 +38,8 @@ export const profile: Profile = {
   ],
   achievements: [],
   activities: [],
-  portrait: undefined,
+  /** Official portrait. The PDF profile uses the .jpg version of the same file name. */
+  portrait: { src: "/images/dr-c-marudhamani.webp", alt: "Portrait of Dr. C. Marudhamani, Consultant Oral & Maxillofacial Surgeon" },
   editorialPhoto: undefined,
   contact: {
     phoneDisplay: "+91 95979 93355",

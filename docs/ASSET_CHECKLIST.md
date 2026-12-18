@@ -24,7 +24,7 @@ Everything below either needs confirming or must be supplied by the doctor. Noth
 
 All of these must be authentic and authorised by the doctor. Do not use stock photos of other people as if they were the doctor or their clinic.
 
-- [ ] **Formal portrait.** Portrait orientation, at least 1600 px tall, neutral background. Replaces the "CM" monogram plate in the hero, About page, Profile page and PDF.
+- [x] **Formal portrait.** Added 18 December 2026 as `public/images/dr-c-marudhamani.webp`, with a `.jpg` copy for the PDF. It is used in the hero, the About and Profile pages, and the PDF. The source is 1,107 × 1,421 px, so replace it with a higher-resolution original (≥1600 px tall) if one is available.
 - [ ] **Secondary portrait or working photograph** for the About page.
 - [ ] **Gallery** (8 illustrated frames currently say "authorised photograph to follow"):
   - academic photographs from JKKN Dental College and the Government Dental College
