@@ -91,3 +91,11 @@ test("admin area no longer exists", async ({ request }) => {
   const html = await (await request.get("/admin/")).text();
   expect(html).not.toContain("Portfolio CMS");
 });
+
+test("header text stays readable on the dark Profile header", async ({ page }) => {
+  await open(page, "/profile");
+  const color = await page.locator("header.fixed").evaluate((el) => getComputedStyle(el).color);
+  const [r, g, b] = color.match(/\d+/g)!.map(Number);
+  // Ivory text (light) over the dark teal header — not the default deep teal.
+  expect((r + g + b) / 3).toBeGreaterThan(180);
+});
