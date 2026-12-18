@@ -4,7 +4,6 @@ import { m } from "framer-motion";
 import { Menu } from "lucide-react";
 import { NAV } from "../../routes/nav";
 import { useScrolled } from "../../hooks/useScrolled";
-import { Monogram } from "../ui/Monogram";
 import { MobileMenu } from "./MobileMenu";
 import { EASE } from "../animations/motion";
 
@@ -30,7 +29,14 @@ export function Navbar() {
       >
         <div className="container-x flex h-[var(--nav-h)] items-center justify-between gap-6">
           <Link to="/" className="group flex min-w-0 items-center gap-3" aria-label="Dr. C. Marudhamani — home">
-            <Monogram className="h-10 w-10 shrink-0 text-current" />
+            {/* Clinic emblem (caring hands), copied from drmarudhamani.in — public/images/brand/. */}
+            <img
+              src={overDark ? "/images/brand/emblem-light.webp" : "/images/brand/emblem.webp"}
+              alt=""
+              width={125}
+              height={132}
+              className="h-10 w-auto shrink-0 md:h-11"
+            />
             <span className="flex min-w-0 flex-col leading-tight">
               <span className="truncate font-[family-name:var(--font-display)] text-[1.2rem] font-medium tracking-tight">Dr. C. Marudhamani</span>
               <span className={`hidden font-[family-name:var(--font-label)] text-[0.625rem] uppercase tracking-[0.2em] sm:block ${overDark ? "text-ivory/70" : "text-teal-deep"}`}>

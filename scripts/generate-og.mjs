@@ -52,11 +52,7 @@ for (const [file, key, title, eyebrow] of shots) {
   await tab.evaluate(() => document.fonts.ready);
   await tab.screenshot({ path: join(root, "public", `${file}.png`), type: "png" });
 }
-// Apple touch icon (180×180) from the monogram.
-const icon = await browser.newPage({ viewport: { width: 180, height: 180 } });
-await icon.setContent(`<style>@font-face{font-family:C;font-style:italic;src:url(${fontData["cormorant-garamond-latin-400-italic.woff2"]})}body{margin:0;width:180px;height:180px;background:#173b3a;display:flex;align-items:center;justify-content:center}div{position:absolute;inset:12px;border:1.5px solid rgba(195,167,121,.6)}span{font:italic 84px C,serif;color:#c3a779}</style><div></div><span>CM</span>`);
-await icon.evaluate(() => document.fonts.ready);
-await icon.screenshot({ path: join(root, "public", "apple-touch-icon.png") });
+// The favicon and apple-touch icon are the clinic emblem (copied from drmarudhamani.in), not generated here.
 await browser.close();
 await rm(tmp, { recursive: true, force: true });
 console.log(`✓ ${shots.length} Open Graph images written to public/`);
